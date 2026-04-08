@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Canova — Pure Fruit, Pure Life</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --orange: #F97316;
+      --amber: #FBBF24;
+      --green: #4ADE80;
+      --lime: #A3E635;
+      --cream: #FFF8ED;
+      --dark: #1C1208;
+      --mid: #5C3D11;
+      --light-brown: #C4874A;
+      --blush: #FDE68A;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* NOISE TEXTURE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 4rem;
+      background: rgba(255,248,237,0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(249,115,22,0.12);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--dark);
+    }
+    .logo span { color: var(--orange); }
+
+    nav ul {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    nav ul a {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--mid);
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--orange); }
+
+    .nav-cta {
+      background: var(--orange);
+      color: white !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 100px;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+    .nav-cta:hover { background: var(--dark) !important; transform: translateY(-1px); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 4rem 4rem;
+      gap: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      animation: drift 8s ease-in-out infinite alternate;
+    }
+    .blob1 { width: 500px; height: 500px; background: var(--amber); top: -100px; right: -100px; }
+    .blob2 { width: 350px; height: 350px; background: var(--lime); bottom: 0; left: 200px; animation-delay: -3s; }
+
+    @keyframes drift {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(30px, 20px) scale(1.05); }
+    }
+
+    .hero-text { position: relative; z-index: 2; }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px; height: 2px;
+      background: var(--orange);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--orange);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--mid);
+      max-width: 440px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--dark);
+      color: var(--cream);
+      border: none;
+      padding: 0.9rem 2.2rem;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background: var(--orange); transform: translateY(-2px); }
+
+    .btn-ghost {
+      color: var(--mid);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--orange); }
+    .btn-ghost .arrow { font-size: 1.2rem; transition: transform 0.2s; }
+    .btn-ghost:hover .arrow { transform: translateX(4px); }
+
+    /* HERO VISUAL */
+    .hero-visual {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .juice-stage {
+      position: relative;
+      width: 340px;
+      height: 500px;
+    }
+
+    /* Big bottle / glass shape drawn in CSS */
+    .bottle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 160px;
+      height: 320px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.55) 0%, rgba(249,115,22,0.7) 40%, rgba(251,191,36,0.9) 100%);
+      border-radius: 60px 60px 50px 50px;
+      box-shadow: 0 30px 80px rgba(249,115,22,0.3), inset 4px 0 20px rgba(255,255,255,0.3);
+      backdrop-filter: blur(6px);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .bottle::before {
+      content: '';
+      position: absolute;
+      top: -36px; left: 50%;
+      transform: translateX(-50%);
+      width: 68px; height: 50px;
+      background: linear-gradient(to bottom, #C4874A, var(--orange));
+      border-radius: 12px 12px 0 0;
+    }
+
+    .bottle::after {
+      content: 'CANOVA';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-90deg);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.9);
+      white-space: nowrap;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+      50%       { transform: translate(-50%, -50%) translateY(-18px); }
+    }
+
+    /* Orbiting fruit icons */
+    .fruit-orbit {
+      position: absolute;
+      inset: 0;
+      animation: spin 18s linear infinite;
+    }
+    .fruit-orbit-reverse { animation-direction: reverse; animation-duration: 14s; }
+
+    .fruit-tag {
+      position: absolute;
+      background: white;
+      border-radius: 100px;
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--dark);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+      white-space: nowrap;
+      animation: counter-spin 18s linear infinite;
+    }
+    .fruit-orbit-reverse .fruit-tag { animation-duration: 14s; animation-direction: reverse; }
+
+    .fruit-tag.t1 { top: 5%; left: 50%; transform: translateX(-50%); }
+    .fruit-tag.t2 { bottom: 5%; left: 50%; transform: translateX(-50%); }
+    .fruit-tag.t3 { left: -5%; top: 50%; transform: translateY(-50%); }
+    .fruit-tag.t4 { right: -5%; top: 50%; transform: translateY(-50%); }
+
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes counter-spin { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+
+    /* ─── MARQUEE ─── */
+    .marquee-wrap {
+      background: var(--dark);
+      color: var(--cream);
+      padding: 1rem 0;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      white-space: nowrap;
+      animation: marquee 18s linear infinite;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-style: italic;
+      letter-spacing: 0.05em;
+    }
+
+    .marquee-track span { color: var(--amber); margin: 0 0.5rem; }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── PRODUCTS ─── */
+    .products {
+      padding: 7rem 4rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(249,115,22,0.18);
+    }
+
+    .card-visual {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      position: relative;
+    }
+
+    .card-visual .label-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.15;
+    }
+
+    .card-body { padding: 1.5rem; }
+
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      color: var(--light-brown);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .card-btn {
+      background: var(--dark);
+      color: white;
+      border: none;
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-btn:hover { background: var(--orange); transform: scale(1.12); }
+
+    /* ─── WHY SECTION ─── */
+    .why {
+      background: var(--dark);
+      color: var(--cream);
+      padding: 7rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .why-text .section-label { color: var(--amber); }
+    .why-text .section-title { color: var(--cream); }
+
+    .why-text p {
+      margin-top: 1.5rem;
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: rgba(255,248,237,0.65);
+      max-width: 420px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .pillar {
+      background: rgba(255,248,237,0.04);
+      border: 1px solid rgba(255,248,237,0.08);
+      border-radius: 20px;
+      padding: 1.8rem;
+      transition: background 0.2s;
+    }
+    .pillar:hover { background: rgba(249,115,22,0.1); }
+
+    .pillar-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+
+    .pillar h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .pillar p {
+      font-size: 0.82rem;
+      color: rgba(255,248,237,0.5);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials {
+      padding: 7rem 4rem;
+      text-align: center;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 4rem;
+      text-align: left;
+    }
+
+    .review-card {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid rgba(249,115,22,0.1);
+    }
+
+    .stars { color: var(--amber); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+
+    .review-text {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--mid);
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .reviewer-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      background: var(--blush);
+    }
+
+    .reviewer-name { font-weight: 600; font-size: 0.9rem; }
+    .reviewer-loc { font-size: 0.78rem; color: var(--light-brown); }
+
+    /* ─── CTA BANNER ─── */
+    .cta-banner {
+      margin: 0 4rem 5rem;
+      background: var(--orange);
+      border-radius: 32px;
+      padding: 4rem 5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      right: -100px; bottom: -150px;
+    }
+
+    .cta-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 900;
+      color: white;
+      margin-bottom: 0.6rem;
+    }
+
+    .cta-text p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .btn-white {
+      background: white;
+      color: var(--orange);
+      border: none;
+      padding: 0.9rem 2.2rem;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s, box-shadow 0.15s;
+      text-decoration: none;
+      position: relative;
+      z-index: 1;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,0.15); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,248,237,0.6);
+      padding: 3rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+    }
+
+    footer .logo { color: var(--cream); font-size: 1.5rem; }
+
+    footer nav ul {
+      gap: 1.8rem;
+    }
+
+    footer nav ul a {
+      color: rgba(255,248,237,0.5);
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 0.85rem;
+    }
+
+    footer nav ul a:hover { color: var(--amber); }
+
+    /* ─── ENTRANCE ANIMATIONS ─── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 2rem; }
+      nav ul { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 7rem 2rem 3rem; }
+      .hero-visual { display: none; }
+      .products { padding: 4rem 2rem; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .why { grid-template-columns: 1fr; padding: 4rem 2rem; gap: 3rem; }
+      .testimonials { padding: 4rem 2rem; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .cta-banner { margin: 0 2rem 3rem; flex-direction: column; gap: 2rem; padding: 3rem 2.5rem; }
+      footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2.5rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Can<span>o</span>va</div>
+  <ul>
+    <li><a href="#products">Juices</a></li>
+    <li><a href="#why">Our Story</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#products" class="nav-cta">Shop Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blob blob1"></div>
+  <div class="hero-blob blob2"></div>
+
+  <div class="hero-text fade-up">
+    <div class="hero-eyebrow">100% Natural · Cold Pressed</div>
+    <h1>Taste the <em>Sun</em> in Every Sip</h1>
+    <p>Canova juices are crafted from hand-picked fruits, cold-pressed within hours of harvest. No preservatives, no concentrates — just pure, vibrant goodness.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Explore Our Flavours</a>
+      <a href="#why" class="btn-ghost">Our Process <span class="arrow">→</span></a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="juice-stage">
+      <div class="fruit-orbit">
+        <div class="fruit-tag t1">🍊 Valencia Orange</div>
+        <div class="fruit-tag t2">🍉 Watermelon Mint</div>
+      </div>
+      <div class="fruit-orbit fruit-orbit-reverse">
+        <div class="fruit-tag t3">🥭 Alphonso Mango</div>
+        <div class="fruit-tag t4">🍋 Lemon Ginger</div>
+      </div>
+      <div class="bottle"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    Cold Pressed <span>✦</span> No Added Sugar <span>✦</span> Farm to Bottle <span>✦</span> 100% Fruit <span>✦</span> Fresh Daily <span>✦</span> Naturally Vibrant <span>✦</span>
+    Cold Pressed <span>✦</span> No Added Sugar <span>✦</span> Farm to Bottle <span>✦</span> 100% Fruit <span>✦</span> Fresh Daily <span>✦</span> Naturally Vibrant <span>✦</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-header fade-up">
+    <span class="section-label">Our Collection</span>
+    <h2 class="section-title">Meet the Flavours</h2>
+  </div>
+
+  <div class="products-grid">
+    <div class="product-card fade-up">
+      <div class="card-visual" style="background: linear-gradient(135deg, #FFF3E0, #FFAB40);">
+        <div class="label-bg" style="background: linear-gradient(135deg,#FF6F00,#FFF)"></div>
+        <span style="z-index:1">🍊</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Valencia Orange</div>
+        <div class="card-desc">Bright, citrusy & classic. The original sunshine in a bottle.</div>
+        <div class="card-footer">
+          <span class="card-price">₹120</span>
+          <button class="card-btn" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="card-visual" style="background: linear-gradient(135deg, #E8F5E9, #66BB6A);">
+        <span style="z-index:1">🥭</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Alphonso Mango</div>
+        <div class="card-desc">Rich Ratnagiri Alphonso pulp. Thick, sweet & utterly tropical.</div>
+        <div class="card-footer">
+          <span class="card-price">₹140</span>
+          <button class="card-btn" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="card-visual" style="background: linear-gradient(135deg, #FCE4EC, #EC407A);">
+        <span style="z-index:1">🍉</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Watermelon Mint</div>
+        <div class="card-desc">Crushingly refreshing. Cool mint lifts the summer sweetness.</div>
+        <div class="card-footer">
+          <span class="card-price">₹115</span>
+          <button class="card-btn" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="card-visual" style="background: linear-gradient(135deg, #FFFDE7, #FDD835);">
+        <span style="z-index:1">🍋</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Lemon Ginger</div>
+        <div class="card-desc">A sharp, zingy wake-up call. Cold-pressed lemon with raw ginger.</div>
+        <div class="card-footer">
+          <span class="card-price">₹110</span>
+          <button class="card-btn" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="why-text fade-up">
+    <span class="section-label">Why Canova</span>
+    <h2 class="section-title">Grown with love.<br/>Pressed with care.</h2>
+    <p>We partner directly with small family farms across South India. Every batch is cold-pressed the same morning and bottled without heat treatment, keeping enzymes and nutrients intact.</p>
+  </div>
+
+  <div class="pillars">
+    <div class="pillar fade-up">
+      <div class="pillar-icon">🌱</div>
+      <h3>Farm Direct</h3>
+      <p>We know every grower by name. No middlemen, no compromises.</p>
+    </div>
+    <div class="pillar fade-up">
+      <div class="pillar-icon">❄️</div>
+      <h3>Cold Pressed</h3>
+      <p>HPP technology preserves vitamins lost in traditional juicing.</p>
+    </div>
+    <div class="pillar fade-up">
+      <div class="pillar-icon">🚫</div>
+      <h3>Nothing Added</h3>
+      <p>Zero sugar, zero concentrates, zero preservatives. Ever.</p>
+    </div>
+    <div class="pillar fade-up">
+      <div class="pillar-icon">♻️</div>
+      <h3>Eco Bottles</h3>
+      <p>Glass & compostable packaging — because the planet matters too.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-header fade-up">
+    <span class="section-label">Happy Sippers</span>
+    <h2 class="section-title">What people are saying</h2>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card fade-up">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The Alphonso Mango is unlike anything I've had from a bottle. It tastes like biting into a freshly peeled mango on a summer afternoon."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">👩</div>
+        <div>
+          <div class="reviewer-name">Priya S.</div>
+          <div class="reviewer-loc">Hyderabad</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card fade-up">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"I replaced my morning coffee with the Lemon Ginger shot. My energy levels are better and my skin has never looked brighter!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">👨</div>
+        <div>
+          <div class="reviewer-name">Arjun M.</div>
+          <div class="reviewer-loc">Bangalore</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card fade-up">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Ordered a mixed pack for a family gathering. Every single flavour was a hit. The watermelon mint is ridiculously good in this heat."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">👩</div>
+        <div>
+          <div class="reviewer-name">Lakshmi R.</div>
+          <div class="reviewer-loc">Chennai</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner fade-up">
+  <div class="cta-text">
+    <h2>Your first box is on us.</h2>
+    <p>Subscribe and get 20% off every order + free delivery.</p>
+  </div>
+  <a href="#products" class="btn-white">Start Your Subscription →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Can<span style="color:var(--amber)">o</span>va</div>
+  <nav>
+    <ul>
+      <li><a href="#products">Shop</a></li>
+      <li><a href="#why">Story</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+  <span>© 2026 Canova. All rights reserved.</span>
+</footer>
+
+<script>
+  // Intersection Observer for fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Add to cart feedback
+  document.querySelectorAll('.card-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.textContent = '✓';
+      this.style.background = '#4ADE80';
+      setTimeout(() => {
+        this.textContent = '+';
+        this.style.background = '';
+      }, 1200);
+    });
+  });
+</script>
+</body>
+</html>
